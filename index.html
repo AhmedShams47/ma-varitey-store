@@ -1,1618 +1,399 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>মা ভ্যারাইটিস স্টোর — মডার্ন সুপার শপ | দিলু রোড, মগবাজার</title>
-  <meta name="description" content="মা ভ্যারাইটিস স্টোর — চাল, ডাল, তেল, পেঁয়াজ, আদা, রসুন, লবণ, চকলেট, আইসক্রিমসহ ৫২+ পণ্য। প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকা।" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #051611;
-      --bg-mid: #0b2b22;
-      --glass-bg: linear-gradient(145deg, rgba(17, 59, 47, 0.72), rgba(7, 26, 21, 0.84));
-      --glass-light: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(240, 246, 243, 0.86));
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --gold-grad: linear-gradient(135deg, #facc15 0%, #eab308 52%, #ca8a04 100%);
-      --emerald-grad: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
-      --accent-glow: rgba(16, 185, 129, 0.25);
-      --gold-glow: rgba(234, 179, 8, 0.28);
-      --text-main: #f8fafc;
-      --text-soft: #cbd5e1;
-      --ink: #0f241d;
-      --ink-muted: #475569;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: 'Hind Siliguri', sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.18), transparent 38%),
-        radial-gradient(circle at 50% 85%, rgba(6, 95, 70, 0.35), transparent 48%),
-        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 52%, #04120e 100%);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
-    }
-
-    /* Ambient 3D Gradient Orbs */
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.45;
-      animation: driftOrb 14s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: -80px;
-      background: linear-gradient(135deg, #10b981, #047857);
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      top: 25%;
-      right: -120px;
-      background: linear-gradient(135deg, #facc15, #b45309);
-      animation-delay: -4s;
-    }
-
-    .orb-3 {
-      width: 320px;
-      height: 320px;
-      bottom: -100px;
-      left: 25%;
-      background: linear-gradient(135deg, #0d9488, #064e3b);
-      animation-delay: -8s;
-    }
-
-    @keyframes driftOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(28px, -24px, 0) scale(1.08); }
-    }
-
-    .shell {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Glassmorphic Header */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(6, 24, 19, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .nav-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--gold-grad);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      font-weight: 800;
-      box-shadow: 0 5px 0 #854d0e, 0 12px 24px var(--gold-glow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand:hover .brand-mark {
-      transform: translateY(-2px) scale(1.04);
-    }
-
-    .brand h1 {
-      font-size: 1.24rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fef08a, #facc15, #fde047);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-
-    /* Page Switcher Tabs */
-    .page-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      overflow-x: auto;
-      max-width: 100%;
-    }
-
-    .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-soft);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.22s ease;
-    }
-
-    .tab-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .tab-btn.active {
-      background: var(--gold-grad);
-      color: var(--ink);
-      box-shadow: 0 6px 18px var(--gold-glow);
-    }
-
-    /* 3D Tactile Buttons */
-    .btn-glass-3d {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 15px;
-      padding: 11px 20px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
-      user-select: none;
-    }
-
-    .btn-primary-3d {
-      background: var(--gold-grad);
-      color: var(--ink);
-      border-color: rgba(254, 240, 138, 0.65);
-      box-shadow: 0 5px 0 #854d0e, 0 14px 28px var(--gold-glow);
-    }
-
-    .btn-primary-3d:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
-      box-shadow: 0 7px 0 #854d0e, 0 18px 32px var(--gold-glow);
-    }
-
-    .btn-primary-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #854d0e;
-    }
-
-    .btn-emerald-3d {
-      background: var(--emerald-grad);
-      color: #ffffff;
-      border-color: rgba(167, 243, 208, 0.35);
-      box-shadow: 0 5px 0 #064e3b, 0 14px 26px var(--accent-glow);
-    }
-
-    .btn-emerald-3d:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .btn-emerald-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #064e3b;
-    }
-
-    .bag-pill {
-      background: var(--ink);
-      color: #fde047;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    /* Main Stage & Smooth Page Reveal */
-    .stage {
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px 18px 72px;
-      perspective: 1400px;
-    }
-
-    .page-panel {
-      display: none;
-    }
-
-    .page-panel.active {
-      display: block;
-      animation: modernPageIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes modernPageIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 18px, -30px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    /* Glass Cards */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    /* Hero Section */
-    .hero-box {
-      padding: 34px 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .badge-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(234, 179, 8, 0.2));
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fef08a;
-      margin-bottom: 14px;
-    }
-
-    .hero-heading {
-      font-size: clamp(1.9rem, 3.8vw, 3.05rem);
-      font-weight: 800;
-      line-height: 1.18;
-      margin-bottom: 14px;
-      color: #ffffff;
-    }
-
-    .hero-heading .grad-text {
-      background: linear-gradient(90deg, #fde047 0%, #34d399 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-copy {
-      color: var(--text-soft);
-      font-size: 1.04rem;
-      max-width: 600px;
-      margin-bottom: 22px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-tile {
-      padding: 13px 14px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .stat-tile strong {
-      display: block;
-      font-size: 1.04rem;
-      color: #fde047;
-    }
-
-    .stat-tile span {
-      font-size: 0.8rem;
-      color: var(--text-soft);
-    }
-
-    /* Storefront Glass Emblem Card (No Cartoon / No Click Popup) */
-    .store-visual-card {
-      padding: 24px;
-      border-radius: 24px;
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18), rgba(6, 26, 20, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease;
-    }
-
-    .store-banner-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(16, 185, 129, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 14px;
-    }
-
-    .store-3d-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: var(--gold-grad);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 2.1rem;
-      box-shadow: 0 6px 0 #854d0e, 0 14px 26px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
-    }
-
-    .store-banner-top h3 {
-      font-size: 1.25rem;
-      color: #fef08a;
-      margin-bottom: 2px;
-    }
-
-    .store-banner-top p {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-    }
-
-    .mini-dept-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .mini-dept {
-      background: var(--glass-light);
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 13px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .mini-dept:hover {
-      transform: translateY(-4px) scale(1.015);
-      box-shadow: 0 16px 28px rgba(16, 185, 129, 0.28);
-    }
-
-    .mini-dept .d-ico {
-      font-size: 1.55rem;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .mini-dept strong {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .mini-dept small {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-
-    /* Section Title Row */
-    .sec-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: 34px 0 18px;
-    }
-
-    .sec-header h2 {
-      font-size: clamp(1.42rem, 2.4vw, 1.95rem);
-      background: linear-gradient(90deg, #ffffff, #fde047);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .sec-header p {
-      color: var(--text-soft);
-      font-size: 0.94rem;
-    }
-
-    /* Category Cards Grid */
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .dept-card {
-      padding: 20px;
-      border-radius: 22px;
-      background: linear-gradient(150deg, rgba(16, 185, 129, 0.14), rgba(6, 25, 20, 0.86));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      cursor: pointer;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-    }
-
-    .dept-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(250, 204, 21, 0.6);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
-    }
-
-    .dept-icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(16, 185, 129, 0.24));
-      display: grid;
-      place-items: center;
-      font-size: 1.65rem;
-      margin-bottom: 12px;
-    }
-
-    .dept-card h3 {
-      font-size: 1.12rem;
-      color: #fff;
-      margin-bottom: 5px;
-    }
-
-    .dept-card p {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      margin-bottom: 10px;
-    }
-
-    .dept-go {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fde047;
-    }
-
-    /* Filter Toolbar */
-    .toolbar {
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-pill.active, .filter-pill:hover {
-      background: var(--gold-grad);
-      color: var(--ink);
-      border-color: transparent;
-    }
-
-    /* Glass-Cream Product Cards */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(242px, 1fr));
-      gap: 18px;
-    }
-
-    .prod-card {
-      background: var(--glass-light);
-      color: var(--ink);
-      border-radius: 22px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
-      transition: transform 0.24s ease, box-shadow 0.24s ease;
-    }
-
-    .prod-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.45);
-    }
-
-    .prod-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .tag-cat {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-      color: #065f46;
-    }
-
-    .tag-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #fef08a, #fde047);
-      color: #713f12;
-    }
-
-    .prod-art {
-      height: 108px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #ffffff 0%, #e6efe9 100%);
-      display: grid;
-      place-items: center;
-      font-size: 3rem;
-      margin-bottom: 12px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.06);
-    }
-
-    .prod-name {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .prod-sub {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .prod-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(15, 36, 29, 0.16);
-    }
-
-    .prod-cost {
-      font-size: 1.14rem;
-      font-weight: 800;
-      color: #047857;
-    }
-
-    .prod-cost small {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .btn-add-sm {
-      padding: 8px 13px;
-      font-size: 0.84rem;
-      border-radius: 12px;
-    }
-
-    /* About & Support Layouts */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
-    }
-
-    .info-box {
-      padding: 24px;
-    }
-
-    .info-box h3 {
-      color: #fde047;
-      font-size: 1.28rem;
-      margin-bottom: 10px;
-    }
-
-    .info-box p {
-      color: var(--text-soft);
-      font-size: 0.96rem;
-      margin-bottom: 12px;
-    }
-
-    .bullet-stack {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .bullet-stack li {
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border-left: 3px solid #facc15;
-      font-size: 0.93rem;
-    }
-
-    .map-box {
-      margin-top: 22px;
-      padding: 24px;
-    }
-
-    .map-frame {
-      width: 100%;
-      height: 320px;
-      border-radius: 18px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      margin-top: 12px;
-      background: #072219;
-    }
-
-    /* FAQ Accordion */
-    .faq-item {
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #fff;
-      padding: 14px 16px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 16px 14px;
-      color: var(--text-soft);
-      font-size: 0.9rem;
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Cart Drawer */
-    .bag-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(5px);
-      z-index: 90;
-      display: none;
-    }
-
-    .bag-overlay.open {
-      display: block;
-    }
-
-    .bag-drawer {
-      position: fixed;
-      top: 0;
-      right: -430px;
-      width: 100%;
-      max-width: 410px;
-      height: 100vh;
-      background: linear-gradient(165deg, #09261d 0%, #04140f 100%);
-      border-left: 1px solid rgba(250, 204, 21, 0.35);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: -20px 0 48px rgba(0, 0, 0, 0.6);
-    }
-
-    .bag-drawer.open {
-      right: 0;
-    }
-
-    .bag-head {
-      padding: 18px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .bag-head h3 {
-      color: #fde047;
-      font-size: 1.2rem;
-    }
-
-    .icon-x {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: none;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-
-    .bag-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bag-row {
-      background: var(--glass-light);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .qty-step {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: none;
-      background: #059669;
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bag-foot {
-      padding: 16px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(3, 13, 10, 0.92);
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background: #fff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      outline: none;
-    }
-
-    /* Small Rounded WhatsApp Floating UI (No Name / No Email / No Call Button) */
-    .wa-float-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 80;
-      width: 56px;
-      height: 56px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(18, 140, 126, 0.48);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .wa-float-btn:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 16px 34px rgba(37, 211, 102, 0.55);
-    }
-
-    .wa-popover {
-      position: fixed;
-      right: 20px;
-      bottom: 86px;
-      width: 300px;
-      max-width: calc(100vw - 32px);
-      z-index: 85;
-      border-radius: 20px;
-      padding: 16px;
-      background: linear-gradient(155deg, rgba(14, 53, 42, 0.94), rgba(5, 20, 15, 0.97));
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(37, 211, 102, 0.4);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      display: none;
-    }
-
-    .wa-popover.open {
-      display: block;
-      animation: modernPageIn 0.25s ease forwards;
-    }
-
-    .wa-popover-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-weight: 700;
-      color: #86efac;
-      font-size: 0.95rem;
-    }
-
-    /* Toast */
-    .notice-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--gold-grad);
-      color: var(--ink);
-      font-weight: 800;
-      padding: 11px 22px;
-      border-radius: 999px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-      z-index: 120;
-      transition: transform 0.3s ease;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    .notice-toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    footer.site-foot {
-      border-top: 1px solid var(--glass-border);
-      background: rgba(4, 15, 11, 0.85);
-      backdrop-filter: blur(14px);
-      padding: 22px 18px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .stat-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero-box {
-        padding: 22px 16px;
-      }
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .prod-art {
-        height: 86px;
-        font-size: 2.35rem;
-      }
-      .wa-float-btn {
-        right: 14px;
-        bottom: 14px;
-        width: 52px;
-        height: 52px;
-      }
-      .wa-popover {
-        right: 14px;
-        bottom: 74px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মা ভ্যারাইটিস স্টোর | দিলু রোড, মগবাজার</title>
+<meta name="description" content="মগবাজারের মা ভ্যারাইটিস স্টোরে পাইকারি ও খুচরা বাজার। পছন্দের পণ্যের তালিকা তৈরি করে দোকানে ফোন বা WhatsApp করুন।">
+<meta name="theme-color" content="#152f55">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#132f51;--blue:#204c86;--line:#d9deda;--muted:#526373;--paper:#fcfbf7;--soft:#eaf0f5}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 'Hind Siliguri','Nirmala UI',sans-serif}
+body:has(dialog[open]){overflow:hidden}
+a{color:inherit;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation;cursor:pointer}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:white;border:1px solid var(--line);padding:9px 17px;min-height:46px;border-radius:9px;text-decoration:none;font-weight:600}
+button:hover,.btn:hover{border-color:var(--blue);background:var(--soft)}
+.primary,[aria-pressed=true],.primary:hover,[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:var(--blue)}
+:focus-visible{outline:3px solid #c15b12;outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:fixed;top:-100px;z-index:9;background:white;padding:10px}.skip:focus{top:4px}
+.wrap{width:min(1160px,92%);margin:auto}
+.row,nav,.brand,.actions{display:flex;align-items:center;gap:14px}
+.row{justify-content:space-between}
+.actions{flex-wrap:wrap;gap:10px}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+header .row{min-height:82px}
+.brand,nav a{text-decoration:none;font-weight:600}
+.brand{font-size:24px;font-weight:700;gap:10px}
+.mark{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#ffedbf;outline:1px solid #ffedbf;outline-offset:-4px;font-size:26px}
+nav{gap:32px}nav a:hover{text-decoration:underline}
+.icon{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#count{min-width:25px;border-radius:20px;color:var(--ink);background:#ffedbf;padding:0 5px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#e9eff2;border:1px solid #dce4e8;border-radius:22px;margin:26px auto 0;padding:42px 4%;gap:2%}
+.eyebrow{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,4.55vw,65px);line-height:1.16;margin:18px 0 14px;letter-spacing:-.02em}
+h1 span{color:#315e90}
+p,small,.muted{color:var(--muted)}
+.hero p{max-width:405px;font-size:19px;margin-bottom:24px}
+.art{width:100%;display:block}
+section{margin-top:56px}
+h2{font-size:33px;line-height:1.35}
+input,textarea,select{background:white;border:1px solid #adb9c2;border-radius:9px;padding:10px 13px;width:100%;min-width:0}
+.search{position:relative;width:min(390px,45%)}.search svg{position:absolute;left:14px;top:14px}.search input{padding-left:46px}
+#filters{margin:22px 0 16px;gap:8px}
+#filters button{border-radius:30px;padding:7px 15px;font-size:16px;min-height:44px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0 20px}
+article{display:flex;align-items:center;gap:13px;padding:17px;background:white;border:1px solid var(--line);border-radius:13px}
+article div{flex:1}
+article h3{font-size:19px;font-weight:600;line-height:1.4}
+article button,.square{padding:0;width:44px;height:44px;min-height:44px;flex:none;font:24px system-ui}
+article button{background:var(--soft);border-color:transparent;color:var(--blue)}
+.pic{display:grid;place-items:center;background:#f8f5ec;border-radius:50%;width:57px;height:57px;flex:none;font:31px 'Segoe UI Emoji',sans-serif}
+#more{display:flex;margin:auto}
+#empty{padding:25px;text-align:center;border:1px dashed #adb9c2;border-radius:12px}
+#empty p{margin-bottom:12px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+#contact{background:var(--ink);padding:32px;color:white;border-radius:17px;align-self:start}
+#contact p,#contact small{color:#e0e9f5}
+#contact p{margin:12px 0 21px}
+#contact .btn{color:var(--ink)}
+#contact hr{border:0;border-top:1px solid #ffffff40;margin:22px 0}
+.tel{font:600 19px/1.8 system-ui}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-size:19px;font-weight:600}
+details p{margin-top:10px}
+footer{margin-top:50px;padding:25px 0;border-top:1px solid var(--line)}
+dialog{width:min(520px,96%);max-width:none;max-height:92dvh;padding:0 22px 22px;border:none;border-radius:17px;color:inherit;background:var(--paper)}
+dialog::backdrop{background:#0f213b99}
+dialog>.row{position:sticky;top:0;padding:15px 0;background:var(--paper);z-index:1}
+dialog h2{font-size:26px}
+.item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.item .row{gap:6px}.item input{margin-top:6px}
+.item .actions{flex-wrap:nowrap;gap:5px}
+dialog label{display:block;margin:15px 0 6px;font-weight:600}
+textarea{display:block;resize:vertical}
+dialog .actions{margin-top:12px}
+.item .actions{margin:0}
+#copyStatus{color:#165744}
+@media(max-width:980px){
+#grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:16px}.hero{padding:30px 3%}.hero p{font-size:17px}
+.bottom{gap:3%}#contact{padding:24px}
+}
+@media(max-width:780px){
+header .row{flex-wrap:wrap;gap:6px;padding:10px 0 5px}
+nav{order:3;width:100%;justify-content:space-around;font-size:16px}nav a{padding:6px 0}
+html{scroll-padding-top:120px}
+.brand{font-size:20px;gap:6px}.mark{width:38px;height:38px;font-size:22px}
+#open{padding:7px 11px;gap:6px}
+.hero,.bottom{grid-template-columns:1fr;gap:0}
+.hero{margin-top:15px;padding:26px 6% 14px}
+.art{max-width:380px;margin:12px auto 0}
+h1{font-size:clamp(38px,9vw,52px);margin:12px 0}
+.hero p{margin-bottom:16px}
+section{margin-top:35px}
+.heading{display:block}.search{display:block;margin-top:15px;width:100%}
+h2{font-size:28px}article{padding:12px;gap:10px}.pic{width:46px;height:46px;font-size:25px}
+}
+@media(max-width:620px){
+#grid{grid-template-columns:1fr;gap:9px}
+#filters{margin:15px 0 12px;gap:6px}#filters button{font-size:15px;padding:6px 11px}
+.hero .btn{padding:8px 12px;font-size:16px}
+dialog{padding:0 14px 18px}
+}
+@media(max-width:380px){.brand{font-size:17px}#open svg{display:none}.item .row{flex-wrap:wrap}.hero .btn{padding:8px;font-size:15px}nav{gap:5px}}
+</style>
 </head>
-<body>
-  <div class="ambient-layer">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+<body id="top">
+<a class="skip" href="#products">পণ্য তালিকায় যান</a>
 
-  <div class="shell">
-    <!-- Top Glass Navbar -->
-    <header class="navbar">
-      <div class="nav-wrap">
-        <div class="brand" onclick="openPage('home')">
-          <div class="brand-mark">🏪</div>
-          <div>
-            <h1>মা ভ্যারাইটিস স্টোর</h1>
-            <small>প্রধান বাজার সড়ক, দিলু রোড, মগবাজার</small>
-          </div>
-        </div>
+<header><div class="wrap row">
+<a href="#top" class="brand"><span aria-hidden="true" class="mark">মা</span>মা ভ্যারাইটিস স্টোর</a>
+<nav aria-label="মূল নেভিগেশন"><a href="#top">হোম</a><a href="#products">পণ্যসমূহ</a><a href="#contact">যোগাযোগ</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="primary" id="open" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7M8 9V6a4 4 0 0 1 8 0v3"/></svg> ব্যাগ <span id="count">০</span></button>
+</div></header>
+<main class="wrap">
+<div class="hero"><div>
+<div class="eyebrow"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> দিলু রোড, মগবাজার</div>
+<h1>পাড়ার দোকান,<br><span>হাতের কাছেই।</span></h1>
+<p>চাল-ডাল থেকে খাতা-কলম, প্রায় ৩,০০০ পণ্য পাইকারি ও খুচরায়। ফ্রি হোম ডেলিভারির শর্ত জানতে দোকানে কথা বলুন।</p>
+<div class="actions"><a class="btn primary" href="#products">পণ্য দেখুন <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a class="btn" href="tel:+8801340028750"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 3H3C2 14 10 22 21 21v-5l-5-2-2 2a15 15 0 0 1-6-6l2-2-2-5Z"/></svg> ফোন করুন</a></div>
+</div>
+<svg class="art" viewBox="0 0 510 350" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="shelf">
+<rect width="90" height="88" fill="#365a7a"/>
+<g transform="translate(0 0)"><rect x="4" y="5" width="10" height="22" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M5 17h8"/><rect x="16" y="8" width="10" height="19" rx="2" fill="#f9f1d9"/><path stroke="#fff8de" d="M17 17h8"/><rect x="28" y="11" width="10" height="16" rx="2" fill="#b9c8bb"/><path stroke="#fff8de" d="M29 17h8"/><rect x="40" y="5" width="10" height="22" rx="2" fill="#d99062"/><path stroke="#fff8de" d="M41 17h8"/><rect x="52" y="8" width="10" height="19" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M53 17h8"/><rect x="64" y="11" width="10" height="16" rx="2" fill="#f9f1d9"/><path stroke="#fff8de" d="M65 17h8"/><rect x="76" y="5" width="10" height="22" rx="2" fill="#b9c8bb"/><path stroke="#fff8de" d="M77 17h8"/><path d="M0 27h90" stroke="#162f50" stroke-width="4"/></g><g transform="translate(0 29)"><rect x="4" y="8" width="10" height="19" rx="2" fill="#d99062"/><path stroke="#fff8de" d="M5 17h8"/><rect x="16" y="11" width="10" height="16" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M17 17h8"/><rect x="28" y="5" width="10" height="22" rx="2" fill="#f9f1d9"/><path stroke="#fff8de" d="M29 17h8"/><rect x="40" y="8" width="10" height="19" rx="2" fill="#b9c8bb"/><path stroke="#fff8de" d="M41 17h8"/><rect x="52" y="11" width="10" height="16" rx="2" fill="#d99062"/><path stroke="#fff8de" d="M53 17h8"/><rect x="64" y="5" width="10" height="22" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M65 17h8"/><rect x="76" y="8" width="10" height="19" rx="2" fill="#f9f1d9"/><path stroke="#fff8de" d="M77 17h8"/><path d="M0 27h90" stroke="#162f50" stroke-width="4"/></g><g transform="translate(0 58)"><rect x="4" y="11" width="10" height="16" rx="2" fill="#b9c8bb"/><path stroke="#fff8de" d="M5 17h8"/><rect x="16" y="5" width="10" height="22" rx="2" fill="#d99062"/><path stroke="#fff8de" d="M17 17h8"/><rect x="28" y="8" width="10" height="19" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M29 17h8"/><rect x="40" y="11" width="10" height="16" rx="2" fill="#f9f1d9"/><path stroke="#fff8de" d="M41 17h8"/><rect x="52" y="5" width="10" height="22" rx="2" fill="#b9c8bb"/><path stroke="#fff8de" d="M53 17h8"/><rect x="64" y="8" width="10" height="19" rx="2" fill="#d99062"/><path stroke="#fff8de" d="M65 17h8"/><rect x="76" y="11" width="10" height="16" rx="2" fill="#f2c378"/><path stroke="#fff8de" d="M77 17h8"/><path d="M0 27h90" stroke="#162f50" stroke-width="4"/></g></g>
+<g id="pot" stroke="#193b60" stroke-width="1.8"><path fill="#709486" d="M0 0Q-42-27-34-59Q-12-52-4-12Q-22-84 6-92Q19-67 6-14Q23-70 34-52Q30-19 0 0Z"/><path fill="#d89264" d="M-20-8h40l-6 39h-28Z"/><rect x="-23" y="-12" width="46" height="9" fill="#f6c18c"/></g>
+</defs>
+<circle cx="265" cy="181" r="161" fill="#f9e7bb"/>
+<g stroke="#97b1c0" stroke-width="1.4" fill="none"><path d="M4 127h76m-62-6q8-20 23-9 16-37 38 0h25M404 83h98m-72-6q10-16 18-9 14-30 32 0h15M46 61q9-4 16 6 5-13 18-12m-3-17q8-2 13 5 5-10 15-9"/></g>
+<ellipse cx="258" cy="319" rx="238" ry="10" fill="#c3d3d9"/>
+<g stroke="#193b60" stroke-width="2.4" stroke-linejoin="round">
+<path d="M20 317H495M40 325h74m313 0h39"/>
+<rect x="91" y="59" width="328" height="253" fill="#fff8e6"/>
+<rect x="84" y="50" width="342" height="12" fill="#456887"/>
+<rect x="99" y="68" width="312" height="48" rx="3" fill="#193b60"/>
+<text x="255" y="101" font-size="28" font-weight="600" fill="#fff4d4" stroke="none" text-anchor="middle">মা ভ্যারাইটিস স্টোর</text>
+<path d="M109 92h24m244 0h24" stroke="#f6c582"/>
+<rect x="104" y="168" width="302" height="130" fill="#9fbcc6"/>
+<use href="#shelf" x="110" y="173"/><use href="#shelf" x="310" y="173"/>
+<path fill="#fff3d8" d="M104 264h302v34H104z"/>
+<path fill="#23466a" d="M205 164h100v144H205z"/>
+<path fill="#b9d2d6" d="M213 177h84v103H213z"/>
+<path stroke="#e9f2ef" stroke-width="6" d="M220 227l30-42m14 58 26-37m-25 60 25-37"/>
+<path d="M255 175v125m-8-67v18m16-18v18"/>
+<rect x="85" y="306" width="340" height="11" fill="#91adbc"/>
+<path fill="#264e79" d="M90 122h30L98 162q-17.5 29-35 0Z"/><path fill="#fff8e6" d="M120 122h30L133 162q-17.5 29-35 0Z"/><path fill="#264e79" d="M150 122h30L168 162q-17.5 29-35 0Z"/><path fill="#fff8e6" d="M180 122h30L203 162q-17.5 29-35 0Z"/><path fill="#264e79" d="M210 122h30L238 162q-17.5 29-35 0Z"/><path fill="#fff8e6" d="M240 122h30L273 162q-17.5 29-35 0Z"/><path fill="#264e79" d="M270 122h30L308 162q-17.5 29-35 0Z"/><path fill="#fff8e6" d="M300 122h30L343 162q-17.5 29-35 0Z"/><path fill="#264e79" d="M330 122h30L378 162q-17.5 29-35 0Z"/><path fill="#fff8e6" d="M360 122h30L413 162q-17.5 29-35 0Z"/><path fill="#264e79" d="M390 122h30L448 162q-17.5 29-35 0Z"/>
+<path d="M63 162h385"/>
+<use href="#pot" x="452" y="285"/><use href="#pot" x="55" y="285"/>
+<g transform="translate(109 271)"><circle cx="10" cy="3" r="10" fill="#8da979"/><circle cx="23" cy="-2" r="10" fill="#8da979"/><circle cx="36" cy="3" r="10" fill="#8da979"/><circle cx="49" cy="-2" r="10" fill="#8da979"/><circle cx="62" cy="3" r="10" fill="#8da979"/><circle cx="75" cy="-2" r="10" fill="#8da979"/><path fill="#edba80" d="M-3 5h90v34H-3Z"/><path d="M-3 17h90m-90 11h90M6 5v34M78 5v34"/></g><g transform="translate(312 271)"><circle cx="10" cy="3" r="10" fill="#efb759"/><circle cx="23" cy="-2" r="10" fill="#efb759"/><circle cx="36" cy="3" r="10" fill="#efb759"/><circle cx="49" cy="-2" r="10" fill="#efb759"/><circle cx="62" cy="3" r="10" fill="#efb759"/><circle cx="75" cy="-2" r="10" fill="#efb759"/><path fill="#edba80" d="M-3 5h90v34H-3Z"/><path d="M-3 17h90m-90 11h90M6 5v34M78 5v34"/></g>
+</g></svg></div>
+<noscript>তালিকা তৈরি করতে JavaScript চালু করুন অথবা <a href="tel:+8801340028750">দোকানে ফোন করুন</a>।</noscript>
+<section id="products">
+<div class="row heading"><div><h2>বাজারের তালিকা</h2><p>কিছু পণ্য এখানে দেখানো হয়েছে। দাম ও মজুত দোকানে জেনে নিন।</p></div>
+<label class="search"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><input type="search" id="query" placeholder="পণ্য খুঁজুন, যেমন চাল বা ডিম" aria-label="পণ্য খুঁজুন"></label></div>
+<div id="filters" class="actions" role="group" aria-label="পণ্যের বিভাগ"></div>
+<p id="results" role="status"></p>
+<div id="grid"></div>
+<div id="empty" hidden><p>এই নামে পণ্য খুঁজে পাওয়া যায়নি।</p><div class="actions" style="justify-content:center"><button id="reset">সব দেখুন</button><a class="btn" href="https://wa.me/8801340028750" target="_blank" rel="noopener noreferrer">WhatsApp-এ জিজ্ঞেস করুন</a></div></div>
+<button id="more">আরও পণ্য দেখুন ↓</button>
+</section>
+<div class="bottom">
+<section id="contact">
+<h2>মা ভ্যারাইটিস স্টোর</h2>
+<p lang="en">351/B Dilu Road, Moghbazar, Dhaka-1217</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=351%2FB%20Dilu%20Road%2C%20Moghbazar%2C%20Dhaka-1217" target="_blank" rel="noopener noreferrer">ম্যাপে ঠিকানা খুঁজুন ↗</a>
+<hr>
+<small>দোকান · ফোন ও WhatsApp</small><br><a class="tel" href="tel:+8801340028750">+88 013 400 28 750</a>
+<p>মালিক · <span lang="en">Md. Shohagh Ahmed</span><br><a class="tel" href="tel:+8801776438697">+88 0177 64 38 697</a></p>
+<a class="btn" href="https://wa.me/8801340028750" target="_blank" rel="noopener noreferrer">WhatsApp খুলুন ↗</a>
+</section>
+<section id="faq"><h2>সাধারণ জিজ্ঞাসা</h2>
+<details open><summary>ফ্রি হোম ডেলিভারি কীভাবে পাব?</summary><p>দোকানে ফ্রি হোম ডেলিভারির সুবিধা আছে। আপনার এলাকার নাম জানিয়ে শর্ত ও সম্ভাব্য সময় জেনে নিন।</p></details>
+<details><summary>কীভাবে অর্ডার নিশ্চিত করব?</summary><p>ব্যাগে পণ্য যোগ করে পরিমাণ ঠিক করুন। WhatsApp-এ তালিকাটি দেখে নিজে পাঠান বা দোকানে ফোন করুন। দাম, পণ্যের মজুত ও ডেলিভারি নিয়ে দোকানের সঙ্গে কথা বলে অর্ডার নিশ্চিত করুন।</p></details>
+<details><summary>পাইকারি কেনা যাবে?</summary><p>পাইকারি ও খুচরা দুইভাবেই কেনা যায়। পাইকারি দর জানতে পণ্যের নাম ও প্রয়োজনীয় পরিমাণ দোকানকে জানান।</p></details>
+<details><summary>বিকাশ বা বাংলা QR ব্যবহার করা যাবে?</summary><p>এই সাইটে পেমেন্ট নেওয়া হয় না। বিকাশ বা বাংলা QR-এ পরিশোধের আগে দোকানে পদ্ধতি ও প্রাপকের তথ্য যাচাই করুন।</p></details>
+</section></div>
+</main>
+<footer><div class="wrap row"><strong>মা ভ্যারাইটিস স্টোর</strong><a href="#top">উপরে ফিরুন ↑</a></div></footer>
+<dialog id="bag" aria-labelledby="title">
+<div class="row"><h2 id="title">আপনার বাজার ব্যাগ</h2><button class="square" id="close" aria-label="ব্যাগ বন্ধ করুন" autofocus>×</button></div>
+<div id="items"></div>
+<div id="checkout">
+<label for="note">অন্য পণ্য, ব্র্যান্ড বা এলাকার নাম (ঐচ্ছিক)</label>
+<textarea id="note" rows="2" maxlength="350" placeholder="যেমন, পাইকারি দর জানতে চাই"></textarea>
+<label for="draft">বার্তার খসড়া</label>
+<textarea readonly id="draft" rows="5"></textarea>
+<p>WhatsApp খুলে নিজে বার্তা পাঠান। দোকান দাম ও মজুত জানালে অর্ডার নিশ্চিত করুন।</p>
+<div class="actions"><a class="btn primary" id="wa" target="_blank" rel="noopener noreferrer">WhatsApp খুলুন ↗</a><button id="copy">তালিকা কপি</button></div>
+<p id="copyStatus" role="status"></p>
+</div>
+<div class="actions"><button id="back">পণ্য দেখুন</button><a class="btn" href="tel:+8801340028750"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 3H3C2 14 10 22 21 21v-5l-5-2-2 2a15 15 0 0 1-6-6l2-2-2-5Z"/></svg> ফোন করুন</a></div>
+</dialog>
 
-        <nav class="page-tabs" aria-label="পেজ সুইচার">
-          <button class="tab-btn active" data-tab="home" onclick="openPage('home')">হোম</button>
-          <button class="tab-btn" data-tab="products" onclick="openPage('products')">সব পণ্য (৫২+)</button>
-          <button class="tab-btn" data-tab="about" onclick="openPage('about')">এবাউট</button>
-          <button class="tab-btn" data-tab="support" onclick="openPage('support')">সাপোর্ট</button>
-        </nav>
-
-        <button class="btn-glass-3d btn-primary-3d" style="padding: 9px 15px; font-size: 0.88rem;" onclick="toggleBag(true)">
-          <span>🛒 ব্যাগ</span>
-          <span class="bag-pill" id="bag-count">০</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Multi-Page Stage -->
-    <main class="stage">
-
-      <!-- PAGE 1: HOME -->
-      <section id="panel-home" class="page-panel active">
-        <div class="glass-card hero-box">
-          <div class="hero-grid">
-            <div>
-              <div class="badge-chip">🌿 ১০০% পরিচ্ছন্ন ফ্যামিলি সুপার শপ • মাছ-মাংস মুক্ত</div>
-              <h2 class="hero-heading">ঘরে বসেই প্রতিদিনের সেরা বাজার, <span class="grad-text">মা ভ্যারাইটিস স্টোরে</span></h2>
-              <p class="hero-copy">
-                মিনিকেট ও চিনিগুঁড়া চাল, মসুর ডাল, পেঁয়াজ, আদা, রসুন, আয়োডিনযুক্ত লবণ, সয়াবিন ও সরিষার তেল থেকে শুরু করে চকলেট ও ঠান্ডা আইসক্রিম—সবকিছু হাতের নাগালে।
-              </p>
-              <div class="hero-cta-row">
-                <button class="btn-glass-3d btn-primary-3d" onclick="openPage('products')">বাজার শুরু করুন (৫২+ পণ্য) →</button>
-                <button class="btn-glass-3d btn-emerald-3d" onclick="openPage('about')">দিলু রোড ঠিকানা ও ম্যাপ</button>
-              </div>
-              <div class="stat-row">
-                <div class="stat-tile">
-                  <strong>৫২+ পণ্য</strong>
-                  <span>চাল, ডাল, তেল, চকলেট ও আইসক্রিম</span>
-                </div>
-                <div class="stat-tile">
-                  <strong>৩০ মিনিটে ডেলিভারি</strong>
-                  <span>কোল্ড-বক্সে আইসক্রিম সুরক্ষা</span>
-                </div>
-                <div class="stat-tile">
-                  <strong>ক্যাশ অন ডেলিভারি</strong>
-                  <span>শুধু নাম ও ঠিকানায় অর্ডার</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Modern Storefront Glass Card (Store / Home / Shopping Icon Only) -->
-            <div class="store-visual-card" id="store-tilt-card">
-              <div class="store-banner-top">
-                <div class="store-3d-icon">🏬</div>
-                <div>
-                  <h3>মা ভ্যারাইটিস স্টোর</h3>
-                  <p>প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকা</p>
-                </div>
-              </div>
-              <div class="mini-dept-grid">
-                <div class="mini-dept" onclick="openProductCategory('rice-dal')">
-                  <span class="d-ico">🌾</span>
-                  <strong>চাল, ডাল ও আটা</strong>
-                  <small>মিনিকেট, চিনিগুঁড়া, মসুর, মুগ</small>
-                </div>
-                <div class="mini-dept" onclick="openProductCategory('spices-oil')">
-                  <span class="d-ico">🧅</span>
-                  <strong>পেঁয়াজ, আদা ও রসুন</strong>
-                  <small>দেশি পেঁয়াজ, রসুন, তেল ও লবণ</small>
-                </div>
-                <div class="mini-dept" onclick="openProductCategory('chocolate')">
-                  <span class="d-ico">🍫</span>
-                  <strong>চকলেট ও বিস্কুট</strong>
-                  <small>ডেইরি মিল্ক, কিটক্যাট, স্ন্যাকস</small>
-                </div>
-                <div class="mini-dept" onclick="openProductCategory('icecream')">
-                  <span class="d-ico">🍨</span>
-                  <strong>ঠান্ডা আইসক্রিম</strong>
-                  <small>কোন, কাপ, চকোবার ও বক্স</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec-header">
-          <div>
-            <h2>সুপার শপ বিভাগসমূহ</h2>
-            <p>যেকোনো বিভাগে ক্লিক করলে পণ্য পেজে সরাসরি সেই বিভাগ ফিল্টার হয়ে যাবে</p>
-          </div>
-        </div>
-
-        <div class="dept-grid">
-          <div class="dept-card" onclick="openProductCategory('rice-dal')">
-            <div class="dept-icon-box">🍚</div>
-            <h3>চাল, ডাল ও আটা</h3>
-            <p>মিনিকেট, নাজিরশাইল, বাসমতি, চিনিগুঁড়া পোলাও চাল, মসুর, মুগ, ছোলা ও আটা-ময়দা।</p>
-            <span class="dept-go">পণ্য দেখুন →</span>
-          </div>
-          <div class="dept-card" onclick="openProductCategory('spices-oil')">
-            <div class="dept-icon-box">🧄</div>
-            <h3>পেঁয়াজ, আদা, রসুন, তেল ও লবণ</h3>
-            <p>দেশি পেঁয়াজ, আদা, রসুন, সয়াবিন তেল, সরিষার তেল, লবণ ও খাঁটি মসলা।</p>
-            <span class="dept-go">পণ্য দেখুন →</span>
-          </div>
-          <div class="dept-card" onclick="openProductCategory('chocolate')">
-            <div class="dept-icon-box">🍪</div>
-            <h3>চকলেট, বিস্কুট ও স্ন্যাকস</h3>
-            <p>চকলেট বার, ওয়েফার, বিস্কুট, চিপস, নুডলস ও কোমল পানীয়।</p>
-            <span class="dept-go">পণ্য দেখুন →</span>
-          </div>
-          <div class="dept-card" onclick="openProductCategory('icecream')">
-            <div class="dept-icon-box">🍨</div>
-            <h3>ঠান্ডা আইসক্রিম</h3>
-            <p>ভ্যানিলা, চকলেট, ম্যাঙ্গো বক্স, কোন ও চকোবার — ৩০ মিনিটে কোল্ড-বক্স ডেলিভারি।</p>
-            <span class="dept-go">পণ্য দেখুন →</span>
-          </div>
-        </div>
-
-        <div class="sec-header">
-          <div>
-            <h2>জনপ্রিয় বাজার আইটেম</h2>
-            <p>দ্রুত ব্যাগে যোগ করে ঘরে বসেই অর্ডার করুন</p>
-          </div>
-          <button class="btn-glass-3d btn-primary-3d" onclick="openPage('products')">সব ৫২+ পণ্য দেখুন</button>
-        </div>
-
-        <div class="products-grid" id="home-popular-grid"></div>
-      </section>
-
-      <!-- PAGE 2: PRODUCTS (52+ ITEMS) -->
-      <section id="panel-products" class="page-panel">
-        <div class="sec-header" style="margin-top: 0;">
-          <div>
-            <h2>মা ভ্যারাইটিস স্টোর — সম্পূর্ণ পণ্য তালিকা (৫২+ আইটেম)</h2>
-            <p>মাছ ও মাংস ব্যতীত পরিবারের নিত্যপ্রয়োজনীয় সব পণ্য</p>
-          </div>
-        </div>
-
-        <div class="glass-card toolbar">
-          <input type="text" id="prod-search" class="search-box" placeholder="পণ্য খুঁজুন... (যেমন: মিনিকেট, পেঁয়াজ, রসুন, লবণ, চকলেট, আইসক্রিম)" oninput="renderCatalog()" />
-          <div class="filter-pills" id="cat-pills">
-            <button class="filter-pill active" data-cat="all" onclick="selectCategory('all')">সবগুলো</button>
-            <button class="filter-pill" data-cat="rice-dal" onclick="selectCategory('rice-dal')">চাল, ডাল ও আটা</button>
-            <button class="filter-pill" data-cat="spices-oil" onclick="selectCategory('spices-oil')">পেঁয়াজ, আদা, রসুন, তেল ও লবণ</button>
-            <button class="filter-pill" data-cat="chocolate" onclick="selectCategory('chocolate')">চকলেট, বিস্কুট ও স্ন্যাকস</button>
-            <button class="filter-pill" data-cat="icecream" onclick="selectCategory('icecream')">ঠান্ডা আইসক্রিম</button>
-          </div>
-        </div>
-
-        <div class="products-grid" id="catalog-grid"></div>
-      </section>
-
-      <!-- PAGE 3: ABOUT (DILU ROAD, MOGHBAZAR + GOOGLE MAP) -->
-      <section id="panel-about" class="page-panel">
-        <div class="sec-header" style="margin-top: 0;">
-          <div>
-            <h2>আমাদের সম্পর্কে — মা ভ্যারাইটিস স্টোর</h2>
-            <p>প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকা</p>
-          </div>
-        </div>
-
-        <div class="split-grid">
-          <div class="glass-card info-box">
-            <h3>🏪 স্টোরের গল্প ও পরিবেশ</h3>
-            <p>
-              মগবাজারের <strong>দিলু রোড, প্রধান বাজার সড়ক</strong>-এ অবস্থিত <strong>মা ভ্যারাইটিস স্টোর</strong> একটি পরিচ্ছন্ন ও নির্ভরযোগ্য ফ্যামিলি সুপার শপ।
-            </p>
-            <p>
-              আমাদের স্টোরে কোনো কাঁচা মাছ বা মাংস রাখা হয় না; ফলে চাল, ডাল, তেল, লবণ, পেঁয়াজ, রসুন, আদা, মসলা, চকলেট ও আইসক্রিম সম্পূর্ণ গন্ধমুক্ত ও স্বাস্থ্যসম্মতভাবে সংরক্ষণ করা হয়।
-            </p>
-            <ul class="bullet-stack">
-              <li><strong>ঠিকানা:</strong> প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকা।</li>
-              <li><strong>খোলার সময়:</strong> প্রতিদিন সকাল ৮:০০ টা থেকে রাত ১১:০০ টা পর্যন্ত।</li>
-              <li><strong>ভবিষ্যৎ সম্প্রসারণ:</strong> নতুন কম্বো, মেম্বারশিপ বা অতিরিক্ত সেকশন সহজে যুক্ত করার উপযোগী করে তৈরি।</li>
-            </ul>
-          </div>
-
-          <div class="glass-card info-box">
-            <h3>✨ কেন এখান থেকে বাজার করবেন</h3>
-            <ul class="bullet-stack">
-              <li><strong>খাঁটি ও যাচাইকৃত পণ্য:</strong> বিশ্বস্ত সোর্স থেকে সংগৃহীত চাল, ডাল, ঘি, তেল ও মসলা।</li>
-              <li><strong>কোল্ড-বক্স আইসক্রিম সেবা:</strong> ৩০ মিনিটে ঠান্ডা ও সুরক্ষিত অবস্থায় আইসক্রিম ডেলিভারি।</li>
-              <li><strong>সহজ অর্ডার পদ্ধতি:</strong> ফোন কল বা ইমেইল ঝামেলা ছাড়াই নাম ও ঠিকানা লিখে ক্যাশ অন ডেলিভারি।</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="glass-card map-box">
-          <h3>📍 গুগল ম্যাপ — দিলু রোড, মগবাজার, ঢাকা</h3>
-          <p>প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকার লোকেশন ম্যাপ নিচে দেওয়া হলো:</p>
-          <iframe
-            class="map-frame"
-            title="মা ভ্যারাইটিস স্টোর — দিলু রোড, মগবাজার, ঢাকা"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Dilu+Road,+Moghbazar,+Dhaka&output=embed">
-          </iframe>
-        </div>
-      </section>
-
-      <!-- PAGE 4: SUPPORT -->
-      <section id="panel-support" class="page-panel">
-        <div class="sec-header" style="margin-top: 0;">
-          <div>
-            <h2>হেল্প ও সাপোর্ট</h2>
-            <p>হোম ডেলিভারি, অর্ডার ও পণ্য সংক্রান্ত যেকোনো সহায়তায় WhatsApp-এ যুক্ত হোন</p>
-          </div>
-        </div>
-
-        <div class="split-grid">
-          <div class="glass-card info-box">
-            <h3>💬 WhatsApp ডেলিভারি ও অর্ডার সাপোর্ট</h3>
-            <p>
-              দিলু রোড ও মগবাজার এলাকায় হোম ডেলিভারি বা অর্ডার সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি WhatsApp নম্বরে মেসেজ পাঠাতে পারেন।
-            </p>
-            <ul class="bullet-stack" style="margin-bottom: 16px;">
-              <li><strong>WhatsApp নম্বর:</strong> +880 1340-028750</li>
-              <li><strong>ডেলিভারি সময়:</strong> সাধারণত ৩০ থেকে ৪৫ মিনিটের মধ্যে।</li>
-              <li><strong>পেমেন্ট:</strong> ক্যাশ অন ডেলিভারি (পণ্য হাতে বুঝে পেয়ে মূল্য পরিশোধ)।</li>
-            </ul>
-            <a
-              class="btn-glass-3d btn-emerald-3d"
-              style="text-decoration: none;"
-              href="https://wa.me/8801340028750?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%AE%E0%A6%BE%20%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%9F%E0%A6%BF%E0%A6%B8%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%B9%E0%A7%8B%E0%A6%AE%20%E0%A6%A1%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp-এ মেসেজ পাঠান (+880 1340-028750)
-            </a>
-          </div>
-
-          <div class="glass-card info-box">
-            <h3>❓ সাধারণ জিজ্ঞাসা (FAQ)</h3>
-            <div class="faq-item open">
-              <button class="faq-q" onclick="toggleFaq(this)">
-                <span>দিলু রোড ও মগবাজারে হোম ডেলিভারিতে কত সময় লাগে?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">সাধারণত ৩০ থেকে ৪৫ মিনিটের মধ্যে বাসার দোরগোড়ায় পণ্য পৌঁছে দেওয়া হয়।</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">
-                <span>আইসক্রিম অর্ডার করলে কি গলে যাওয়ার ঝুঁকি থাকে?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">না, ঠান্ডা আইসক্রিম আলাদা কোল্ড-বক্সে করে দ্রুত ডেলিভারি করা হয়।</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">
-                <span>অর্ডার করতে কি ফোন নম্বর বা ইমেইল বাধ্যতামূলক?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">না, শুধু আপনার নাম ও ঠিকানা লিখে ক্যাশ অন ডেলিভারি অর্ডার করা যায়, অথবা ব্যাগ থেকে সরাসরি WhatsApp-এ পাঠানো যায়।</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-foot">
-      <strong>মা ভ্যারাইটিস স্টোর</strong> • প্রধান বাজার সড়ক, দিলু রোড, মগবাজার, ঢাকা • WhatsApp: +880 1340-028750
-    </footer>
-  </div>
-
-  <!-- Shopping Bag Drawer -->
-  <div class="bag-overlay" id="bag-overlay" onclick="toggleBag(false)"></div>
-  <aside class="bag-drawer" id="bag-drawer" aria-label="বাজার ব্যাগ">
-    <div class="bag-head">
-      <h3>🛒 আপনার বাজার ব্যাগ</h3>
-      <button class="icon-x" onclick="toggleBag(false)">✕</button>
-    </div>
-    <div class="bag-list" id="bag-items"></div>
-    <div class="bag-foot">
-      <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:800; font-size:1.05rem;">
-        <span>সর্বমোট বিল:</span>
-        <span style="color:#fde047;" id="bag-total">৳০</span>
-      </div>
-      <input type="text" id="order-name" class="field-input" placeholder="আপনার নাম" />
-      <input type="text" id="order-addr" class="field-input" placeholder="ঠিকানা (যেমন: দিলু রোড, মগবাজার)" />
-      <button class="btn-glass-3d btn-primary-3d" style="width:100%; margin-bottom:8px;" onclick="placeCodOrder()">ক্যাশ অন ডেলিভারি অর্ডার করুন</button>
-      <button class="btn-glass-3d btn-emerald-3d" style="width:100%;" onclick="sendBagToWhatsApp()">WhatsApp-এ অর্ডার পাঠান</button>
-    </div>
-  </aside>
-
-  <!-- Small Rounded Floating WhatsApp Button & Popover -->
-  <div class="wa-popover" id="wa-popover">
-    <div class="wa-popover-head">
-      <span>WhatsApp • +880 1340-028750</span>
-      <button class="icon-x" style="width:26px; height:26px; font-size:0.85rem;" onclick="toggleWaPopover(false)">✕</button>
-    </div>
-    <textarea id="wa-quick-msg" rows="2" class="field-input" style="resize:none;" placeholder="আপনার বার্তা লিখুন..."></textarea>
-    <button class="btn-glass-3d btn-emerald-3d" style="width:100%; padding:9px 14px; font-size:0.88rem;" onclick="sendQuickWhatsApp()">WhatsApp-এ পাঠান</button>
-  </div>
-
-  <button class="wa-float-btn" aria-label="WhatsApp" onclick="toggleWaPopover()">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.86 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-  </button>
-
-  <div class="notice-toast" id="notice-toast"></div>
-
-  <script>
-    // 52+ Grocery & Super Shop Items (Strictly NO Fish or Meat)
-    const CATALOG = [
-      // 1. চাল, ডাল ও আটা
-      { id: 1, name: "প্রিমিয়াম মিনিকেট চাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 375, unit: "৫ কেজি", icon: "🍚", badge: "সেরা মান", popular: true, desc: "ঝরঝরে ও পুরনো বাছাইকৃত মিনিকেট চাল" },
-      { id: 2, name: "চিনিগুঁড়া পোলাও চাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 145, unit: "১ কেজি", icon: "🥘", badge: "সুগন্ধি", popular: true, desc: "পোলাও ও বিরিয়ানির জন্য সুগন্ধি চিনিগুঁড়া চাল" },
-      { id: 3, name: "নাজিরশাইল চাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 410, unit: "৫ কেজি", icon: "🌾", badge: "জনপ্রিয়", popular: false, desc: "নরম ভাতের জন্য বাছাইকৃত নাজিরশাইল চাল" },
-      { id: 4, name: "বাসমতি লং গ্রেইন চাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 290, unit: "১ কেজি", icon: "🍚", badge: "প্রিমিয়াম", popular: false, desc: "লম্বা দানার প্রিমিয়াম বাসমতি চাল" },
-      { id: 5, name: "আটাশ (BR-28) চাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 325, unit: "৫ কেজি", icon: "🌾", badge: "সাশ্রয়ী", popular: false, desc: "প্রতিদিনের ভাতের জন্য পুষ্টিকর আটাশ চাল" },
-      { id: 6, name: "দেশি মসুর ডাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 140, unit: "১ কেজি", icon: "🥣", badge: "খাঁটি দেশি", popular: true, desc: "দ্রুত সেদ্ধ হওয়া খাঁটি দেশি মসুর ডাল" },
-      { id: 7, name: "সোনালি মুগ ডাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 165, unit: "১ কেজি", icon: "🫘", badge: "তাজা", popular: false, desc: "পরিষ্কার ও সুগন্ধি সোনালি মুগ ডাল" },
-      { id: 8, name: "ছোলার ডাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 115, unit: "১ কেজি", icon: "🟡", badge: "বাছাইকৃত", popular: false, desc: "ভুনা ও নাশতার জন্য পরিষ্কার ছোলার ডাল" },
-      { id: 9, name: "মাষকলাই ডাল", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 155, unit: "১ কেজি", icon: "🫘", badge: "খাঁটি", popular: false, desc: "ঐতিহ্যবাহী স্বাদের মাষকলাই ডাল" },
-      { id: 10, name: "সাদা প্যাকেট আটা", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 110, unit: "২ কেজি", icon: "🫓", badge: "নরম রুটি", popular: false, desc: "নরম রুটির জন্য খাঁটি গমের আটা" },
-      { id: 11, name: "রিফাইন্ড ময়দা", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 130, unit: "২ কেজি", icon: "🥟", badge: "বেস্ট", popular: false, desc: "পরোটা ও বেকিংয়ের জন্য মিহি ময়দা" },
-      { id: 12, name: "দানাদার সুজি", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 55, unit: "৫০০ গ্রাম", icon: "🍮", badge: "নাশতা", popular: false, desc: "হালুয়া ও শিশুদের নাশতার জন্য সুজি" },
-      { id: 13, name: "চিড়া ও মুড়ি কম্বো", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 125, unit: "১ কেজি", icon: "🥣", badge: "দেশি", popular: false, desc: "সকাল ও সন্ধ্যার নাশতার জন্য চিড়া-মুড়ি" },
-
-      // 2. পেঁয়াজ, আদা, রসুন, তেল ও লবণ
-      { id: 14, name: "দেশি লাল পেঁয়াজ", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 95, unit: "১ কেজি", icon: "🧅", badge: "তাজা", popular: true, desc: "শুকনো ও ঝাঁঝালো বাছাইকৃত দেশি পেঁয়াজ" },
-      { id: 15, name: "দেশি রসুন", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 210, unit: "১ কেজি", icon: "🧄", badge: "খাঁটি", popular: true, desc: "বড় কোয়ার শুকনো ও তাজা দেশি রসুন" },
-      { id: 16, name: "তাজা আদা", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 180, unit: "১ কেজি", icon: "🫚", badge: "সুগন্ধি", popular: true, desc: "তাজা ও সুগন্ধি বাছাইকৃত আদা" },
-      { id: 17, name: "ফর্টিফাইড সয়াবিন তেল", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 835, unit: "৫ লিটার", icon: "🫗", badge: "ভিটামিন এ+ডি", popular: false, desc: "স্বাস্থ্যসম্মত রান্নার জন্য সয়াবিন তেল" },
-      { id: 18, name: "সয়াবিন তেল (১ লিটার)", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 170, unit: "১ লিটার", icon: "🧴", badge: "নিত্যপণ্য", popular: false, desc: "সিলড ১ লিটার সয়াবিন তেলের বোতল" },
-      { id: 19, name: "ঘানি ভাঙা সরিষার তেল", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 260, unit: "১ লিটার", icon: "🫒", badge: "১০০% খাঁটি", popular: false, desc: "ভর্তা ও রান্নার জন্য ঝাঁঝালো সরিষার তেল" },
-      { id: 20, name: "আয়োডিনযুক্ত লবণ", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 42, unit: "১ কেজি", icon: "🧂", badge: "আয়োডিনযুক্ত", popular: true, desc: "বিশুদ্ধ ও ঝরঝরে আয়োডিনযুক্ত লবণ" },
-      { id: 21, name: "খাঁটি গাওয়া ঘি", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 340, unit: "২০০ গ্রাম", icon: "🧈", badge: "দানাদার", popular: false, desc: "পোলাও ও মিষ্টান্নের জন্য খাঁটি ঘি" },
-      { id: 22, name: "হোয়াইট ভিনেগার", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 75, unit: "৬৫০ মি.লি.", icon: "🍾", badge: "ফুড গ্রেড", popular: false, desc: "রান্না ও আচারের জন্য ফুড গ্রেড ভিনেগার" },
-      { id: 23, name: "খাঁটি হলুদ গুঁড়া", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 95, unit: "২০০ গ্রাম", icon: "🟡", badge: "খাঁটি", popular: false, desc: "বাছাইকৃত হলুদের মিহি গুঁড়া" },
-      { id: 24, name: "লাল মরিচ গুঁড়া", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 110, unit: "২০০ গ্রাম", icon: "🌶️", badge: "ঝাল", popular: false, desc: "খাঁটি শুকনো মরিচের গুঁড়া" },
-      { id: 25, name: "আস্ত জিরা প্যাক", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 135, unit: "২০০ গ্রাম", icon: "🌿", badge: "সুগন্ধি", popular: false, desc: "রান্নার স্বাদ বাড়াতে বাছাইকৃত জিরা" },
-      { id: 26, name: "গরম মসলা মিক্স", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 150, unit: "১০০ গ্রাম", icon: "🍂", badge: "শাহী", popular: false, desc: "এলাচ, দারুচিনি ও লবঙ্গের সুগন্ধি প্যাক" },
-      { id: 27, name: "সাদা চিনি", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 130, unit: "১ কেজি", icon: "🍬", badge: "মিষ্টি", popular: false, desc: "চা ও ডেজার্টের জন্য পরিষ্কার চিনি" },
-
-      // 3. চকলেট, বিস্কুট ও স্ন্যাকস
-      { id: 28, name: "ক্যাডবেরি ডেইরি মিল্ক সিল্ক", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 185, unit: "১ বার", icon: "🍫", badge: "বেস্টসেলার", popular: true, desc: "ক্রিমি ও স্মুথ মিল্ক চকলেট বার" },
-      { id: 29, name: "কিটক্যাট ক্রিস্পি ওয়েফার", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 90, unit: "৪ ফিঙ্গার", icon: "🍫", badge: "ক্রাঞ্চি", popular: false, desc: "মচমচে ওয়েফার ও মিল্ক চকলেট" },
-      { id: 30, name: "স্নিকার্স চকলেট বার", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 95, unit: "১ বার", icon: "🥜", badge: "এনার্জি", popular: false, desc: "বাদাম, ক্যারামেল ও চকলেট বার" },
-      { id: 31, name: "ডার্ক চকলেট বার", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 240, unit: "১০০ গ্রাম", icon: "🤎", badge: "প্রিমিয়াম", popular: false, desc: "রিচ কোকো স্বাদের ডার্ক চকলেট" },
-      { id: 32, name: "ওয়েফার রোলস টিন", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 220, unit: "৩০০ গ্রাম", icon: "🥖", badge: "গিফট প্যাক", popular: false, desc: "চকলেট ক্রিমে ভরা মচমচে ওয়েফার রোল" },
-      { id: 33, name: "ওরিও ক্রিম বিস্কুট", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 75, unit: "ফ্যামিলি প্যাক", icon: "🍪", badge: "জনপ্রিয়", popular: false, desc: "দুধের সাথে খাওয়ার জন্য প্রিয় বিস্কুট" },
-      { id: 34, name: "বাটার কুকিজ টিন", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 280, unit: "৪০০ গ্রাম", icon: "🥠", badge: "আপ্যায়ন", popular: false, desc: "অতিথি আপ্যায়নের জন্য বাটার কুকিজ" },
-      { id: 35, name: "ক্যান্ডি ও ললিপপ জার", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 150, unit: "৫০ পিস", icon: "🍭", badge: "কিডস", popular: false, desc: "ফ্রুট ও চকলেট স্বাদের রঙিন ক্যান্ডি" },
-      { id: 36, name: "পটেটো চিপস প্যাক", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 80, unit: "৪ প্যাক", icon: "🍟", badge: "মচমচে", popular: false, desc: "ক্লাসিক সল্টেড ও স্পাইসি চিপস" },
-      { id: 37, name: "ইনস্ট্যান্ট মসলা নুডলস", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 165, unit: "৮ প্যাক", icon: "🍜", badge: "ঝটপট", popular: false, desc: "বিকেলের নাশতার জন্য মসলা নুডলস" },
-      { id: 38, name: "ঝাল চানাচুর প্যাক", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 90, unit: "৩৫০ গ্রাম", icon: "🥨", badge: "দেশি স্বাদ", popular: false, desc: "চায়ের আড্ডার জন্য মচমচে চানাচুর" },
-      { id: 39, name: "কোমল পানীয় (২ লিটার)", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 130, unit: "২ লিটার", icon: "🥤", badge: "পার্টি", popular: false, desc: "ঠান্ডা পরিবেশনের জন্য পানীয়" },
-
-      // 4. ঠান্ডা আইসক্রিম
-      { id: 40, name: "ভ্যানিলা ফ্যামিলি আইসক্রিম", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 270, unit: "১ লিটার", icon: "🍨", badge: "৩০ মি. কোল্ড-বক্স", popular: true, desc: "রিচ ক্রিমি ভ্যানিলা ফ্যামিলি বক্স" },
-      { id: 41, name: "চকলেট ফাজ আইসক্রিম", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 310, unit: "১ লিটার", icon: "🍨", badge: "৩০ মি. কোল্ড-বক্স", popular: true, desc: "চকলেট চিপসসহ ফ্যামিলি আইসক্রিম" },
-      { id: 42, name: "ম্যাঙ্গো আইসক্রিম বক্স", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 290, unit: "১ লিটার", icon: "🥭", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "পাকা আমের স্বাদের ঠান্ডা আইসক্রিম" },
-      { id: 43, name: "চকোবার স্টিক (৪ পিস)", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 180, unit: "৪ পিস", icon: "🍦", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "চকলেট কোটিংসহ ঠান্ডা চকোবার" },
-      { id: 44, name: "কোন আইসক্রিম", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 70, unit: "১ পিস", icon: "🍦", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "মচমচে কোনে চকলেট টপিং আইসক্রিম" },
-      { id: 45, name: "কাপ আইসক্রিম প্যাক", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 140, unit: "৪ কাপ", icon: "🍧", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "ভ্যানিলা ও স্ট্রবেরি কাপ আইসক্রিম" },
-      { id: 46, name: "কুলফি মালাই স্টিক", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 160, unit: "৪ পিস", icon: "🍧", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "পেস্তা ও জাফরান স্বাদের কুলফি" },
-      { id: 47, name: "স্ট্রবেরি রিবন আইসক্রিম", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 285, unit: "১ লিটার", icon: "🍓", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "ফ্রেশ স্ট্রবেরি ফ্লেভার ফ্যামিলি বক্স" },
-      { id: 48, name: "চকলেট চিপস কাপ", cat: "icecream", catName: "ঠান্ডা আইসক্রিম", price: 85, unit: "১ কাপ", icon: "🍨", badge: "৩০ মি. কোল্ড-বক্স", popular: false, desc: "চকলেট চিপস ভরা ঠান্ডা কাপ আইসক্রিম" },
-      { id: 49, name: "ফুল ক্রিম গুঁড়া দুধ", cat: "rice-dal", catName: "চাল, ডাল ও আটা", price: 420, unit: "৫০০ গ্রাম", icon: "🥛", badge: "পুষ্টিকর", popular: false, desc: "চা ও দুধের জন্য ফুল ক্রিম পাউডার" },
-      { id: 50, name: "সিলেট ব্ল্যাক চা পাতা", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 210, unit: "৪০০ গ্রাম", icon: "🍵", badge: "কড়া লিকার", popular: false, desc: "কড়া লিকার ও সুগন্ধি চা পাতা" },
-      { id: 51, name: "প্রাকৃতিক মধু", cat: "spices-oil", catName: "পেঁয়াজ, আদা, রসুন, তেল ও লবণ", price: 320, unit: "২৫০ গ্রাম", icon: "🍯", badge: "খাঁটি", popular: false, desc: "বিশুদ্ধ প্রাকৃতিক মধু" },
-      { id: 52, name: "ডিশওয়াশ লিকুইড", cat: "chocolate", catName: "চকলেট, বিস্কুট ও স্ন্যাকস", price: 140, unit: "৫০০ মি.লি.", icon: "🧽", badge: "পরিচ্ছন্ন", popular: false, desc: "থালাবাসন পরিষ্কার রাখার লিকুইড" }
-    ];
-
-    const WHATSAPP_NUMBER = "8801340028750";
-    let bag = [];
-    let activeCat = "all";
-
-    function bnNum(val) {
-      const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-      return String(val).replace(/\d/g, d => map[d]);
+<script>
+'use strict';
+// These are shopping-list suggestions, never inventory or price records.
+// Quantities are editable requests. No customer details are persisted.
+const catalog = [
+["মিনিকেট চাল",1,"🍚","৫ কেজি"],
+["দেশি মসুর ডাল",1,"🥣","১ কেজি"],
+["ফর্টিফাইড সয়াবিন তেল",2,"🫗","৫ লিটার"],
+["ডিম",6,"🥚","১ পিস"],
+["সবজি",6,"🥬","১ কেজি"],
+["পটেটো চিপস প্যাক",4,"🍟","৪ প্যাক"],
+["খাতা",7,"📓","১টি"],
+["ক্যাডবেরি ডেইরি মিল্ক সিল্ক",4,"🍫","১ বার"],
+["কলম",7,"🖊️","১টি"],
+["প্রসাধনী",8,"🧴","১টি"],
+["ওরিও ক্রিম বিস্কুট",4,"🍪","ফ্যামিলি প্যাক"],
+["ভ্যানিলা ফ্যামিলি আইসক্রিম",5,"🍨","১ লিটার"],
+["চিনিগুঁড়া পোলাও চাল",1,"🥘","১ কেজি"],
+["নাজিরশাইল চাল",1,"🌾","৫ কেজি"],
+["বাসমতি লং গ্রেইন চাল",1,"🍚","১ কেজি"],
+["আটাশ (BR-28) চাল",1,"🌾","৫ কেজি"],
+["সোনালি মুগ ডাল",1,"🫘","১ কেজি"],
+["ছোলার ডাল",1,"🟡","১ কেজি"],
+["মাষকলাই ডাল",1,"🫘","১ কেজি"],
+["সাদা প্যাকেট আটা",1,"🫓","২ কেজি"],
+["রিফাইন্ড ময়দা",1,"🥟","২ কেজি"],
+["দানাদার সুজি",1,"🍮","৫০০ গ্রাম"],
+["চিড়া ও মুড়ি",1,"🥣","১ কেজি"],
+["দেশি লাল পেঁয়াজ",2,"🧅","১ কেজি"],
+["দেশি রসুন",2,"🧄","১ কেজি"],
+["আদা",2,"🫚","১ কেজি"],
+["সয়াবিন তেল (১ লিটার)",2,"🧴","১ লিটার"],
+["ঘানি ভাঙা সরিষার তেল",2,"🫒","১ লিটার"],
+["আয়োডিনযুক্ত লবণ",2,"🧂","১ কেজি"],
+["গাওয়া ঘি",2,"🧈","২০০ গ্রাম"],
+["হোয়াইট ভিনেগার",2,"🍾","৬৫০ মি.লি."],
+["হলুদ গুঁড়া",2,"🟡","২০০ গ্রাম"],
+["লাল মরিচ গুঁড়া",2,"🌶️","২০০ গ্রাম"],
+["আস্ত জিরা প্যাক",2,"🌿","২০০ গ্রাম"],
+["গরম মসলা মিক্স",2,"🍂","১০০ গ্রাম"],
+["সাদা চিনি",2,"🍬","১ কেজি"],
+["কিটক্যাট ক্রিস্পি ওয়েফার",4,"🍫","৪ ফিঙ্গার"],
+["স্নিকার্স চকলেট বার",4,"🥜","১ বার"],
+["ডার্ক চকলেট বার",4,"🤎","১০০ গ্রাম"],
+["ওয়েফার রোলস টিন",4,"🥖","৩০০ গ্রাম"],
+["বাটার কুকিজ টিন",4,"🥠","৪০০ গ্রাম"],
+["ক্যান্ডি ও ললিপপ জার",4,"🍭","৫০ পিস"],
+["ইনস্ট্যান্ট মসলা নুডলস",4,"🍜","৮ প্যাক"],
+["ঝাল চানাচুর প্যাক",4,"🥨","৩৫০ গ্রাম"],
+["কোমল পানীয় (২ লিটার)",4,"🥤","২ লিটার"],
+["চকলেট ফাজ আইসক্রিম",5,"🍨","১ লিটার"],
+["ম্যাঙ্গো আইসক্রিম বক্স",5,"🥭","১ লিটার"],
+["চকোবার স্টিক (৪ পিস)",5,"🍦","৪ পিস"],
+["কোন আইসক্রিম",5,"🍦","১ পিস"],
+["কাপ আইসক্রিম প্যাক",5,"🍧","৪ কাপ"],
+["কুলফি মালাই স্টিক",5,"🍧","৪ পিস"],
+["স্ট্রবেরি রিবন আইসক্রিম",5,"🍓","১ লিটার"],
+["চকলেট চিপস কাপ",5,"🍨","১ কাপ"],
+["ফুল ক্রিম গুঁড়া দুধ",3,"🥛","৫০০ গ্রাম"],
+["সিলেট ব্ল্যাক চা পাতা",3,"🍵","৪০০ গ্রাম"],
+["প্রাকৃতিক মধু",3,"🍯","২৫০ গ্রাম"],
+["ডিশওয়াশ লিকুইড",3,"🧽","৫০০ মি.লি."]
+];
+const categories=['সব','চাল ও ডাল','তেল ও মসলা','গ্রোসারি','কনফেকশনারি','আইসক্রিম','সবজি ও ডিম','স্টেশনারি','প্রসাধনী'];
+const aliases={rice:'চাল',dal:'ডাল',flour:'আটা',oil:'তেল',chips:'চিপস',chocolate:'চকলেট',biscuit:'বিস্কুট',egg:'ডিম',eggs:'ডিম',vegetable:'সবজি',pen:'কলম',notebook:'খাতা',cosmetics:'প্রসাধনী',icecream:'আইসক্রিম','চকোলেট':'চকলেট','চকলেট':'চকলেট','সয়াবিন':'সয়াবিন'};
+const $=id=>document.getElementById(id);
+const bn=n=>n.toLocaleString('bn-BD');
+const cart=new Map();
+let filter=0,limit=12;
+const modal=$('bag');
+function el(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+}
+function button(text,label,fn,cls){
+  const b=el('button',text,cls);
+  b.setAttribute('aria-label',label);
+  b.onclick=fn;
+  return b;
+}
+categories.forEach((name,i)=>{
+  $('filters').append(button(name,name,()=>{filter=i;refresh()}));
+});
+function normalize(s){
+  return s.normalize('NFC').toLowerCase().replace(/\u09bc/g,'').replace(/ী/g,'ি').trim();
+}
+function refresh(){limit=12;render()}
+function render(){
+  [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter)));
+  const query=normalize($('query').value).replace('ice cream','icecream');
+  const terms=query.split(/\s+/).map(t=>Object.hasOwn(aliases,t)?normalize(aliases[t]):t);
+  const matches=catalog.map((_,i)=>i).filter(i=>{
+    const [name,c]=catalog[i];
+    const hay=normalize(name);
+    return (!filter||c===filter)&&(query===normalize(categories[c])||terms.every(term=>hay.includes(term)));
+  });
+  $('grid').replaceChildren();
+  for(const i of matches.slice(0,limit)){
+    const [name,c,icon]=catalog[i];
+    const card=el('article'),pic=el('span',icon,'pic'),body=el('div');
+    pic.setAttribute('aria-hidden','true');
+    body.append(el('h3',name),el('small',categories[c]));
+    const add=button('+',name+' যোগ করুন',()=>{
+      if(cart.has(i)){showBag();return}
+      cart.set(i,{qty:1,unit:catalog[i][3]});
+      updateCount();
+      mark();
+    });
+    function mark(){
+      const inBag=cart.has(i);
+      add.textContent=inBag?'✓':'+';
+      add.setAttribute('aria-label',name+(inBag?' ব্যাগে আছে, পরিমাণ বদলান':' যোগ করুন'));
     }
-
-    function showToast(text) {
-      const el = document.getElementById("notice-toast");
-      el.textContent = text;
-      el.classList.add("show");
-      clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function openPage(tabKey) {
-      document.querySelectorAll(".page-panel").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById("panel-" + tabKey);
-      if (target) {
-        void target.offsetWidth;
-        target.classList.add("active");
+    mark();
+    card.append(pic,body,add);
+    $('grid').append(card);
+  }
+  $('empty').hidden=!!matches.length;
+  $('more').hidden=limit>=matches.length;
+  $('results').textContent=bn(matches.length)+'টির মধ্যে '+bn(Math.min(limit,matches.length))+'টি দেখছেন';
+}
+$('query').oninput=refresh;
+$('reset').onclick=()=>{filter=0;$('query').value='';refresh();$('query').focus()};
+$('more').onclick=()=>{
+  const start=limit;
+  limit+=12;
+  render();
+  $('grid').children[start]?.querySelector('button').focus();
+};
+function updateCount(){
+  $('count').textContent=bn(cart.size);
+  $('open').setAttribute('aria-label','বাজার ব্যাগ, '+bn(cart.size)+' ধরনের পণ্য');
+}
+function draft(){
+  const lines=['আসসালামু আলাইকুম। নিচের পণ্যগুলোর দাম ও মজুত জানতে চাই।'];
+  cart.forEach(({qty,unit},i)=>lines.push('• '+catalog[i][0]+' — '+bn(qty)+' × '+(unit.trim()||'একক পরে জানাব')));
+  if($('note').value.trim()) lines.push($('note').value.trim());
+  lines.push('ডেলিভারির শর্তও জানাবেন।');
+  const msg=lines.join('\n');
+  $('draft').value=msg;
+  const link='https://wa.me/8801340028750?text='+encodeURIComponent(msg);
+  const long=link.length>7500;
+  $('wa').href=long?'https://wa.me/8801340028750':link;
+  $('copyStatus').textContent=long?'বড় তালিকা। আগে কপি করে WhatsApp-এ পেস্ট করুন।':'';
+}
+function draw(){
+  $('items').replaceChildren();
+  $('checkout').hidden=!cart.size;
+  if(!cart.size) $('items').append(el('p','ব্যাগ এখন খালি। পণ্যের পাশে + চাপলে সেটি এখানে আসবে।'));
+  cart.forEach((entry,i)=>{
+    const name=catalog[i][0],item=el('div',undefined,'item'),line=el('div',undefined,'row');
+    const controls=el('div',undefined,'actions'),num=el('strong',bn(entry.qty));
+    num.setAttribute('aria-live','polite');
+    function step(d){
+      entry.qty+=d;
+      if(!entry.qty){
+        cart.delete(i);updateCount();draw();render();$('close').focus();return;
       }
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabKey);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      num.textContent=bn(entry.qty);
+      minus.setAttribute('aria-label',name+(entry.qty===1?' সরান':' কমান'));
+      minus.textContent=entry.qty===1?'×':'−';
+      draft();
     }
-
-    function openProductCategory(catKey) {
-      openPage("products");
-      selectCategory(catKey);
-    }
-
-    function selectCategory(catKey) {
-      activeCat = catKey;
-      document.querySelectorAll("#cat-pills .filter-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === catKey);
-      });
-      renderCatalog();
-    }
-
-    function cardTemplate(item) {
-      return `
-        <article class="prod-card">
-          <div>
-            <div class="prod-top-row">
-              <span class="tag-cat">${item.catName}</span>
-              <span class="tag-badge">${item.badge}</span>
-            </div>
-            <div class="prod-art">${item.icon}</div>
-            <h3 class="prod-name">${item.name}</h3>
-            <p class="prod-sub">${item.desc}</p>
-          </div>
-          <div class="prod-bottom">
-            <div class="prod-cost">
-              ৳${bnNum(item.price)}
-              <small>${item.unit}</small>
-            </div>
-            <button class="btn-glass-3d btn-emerald-3d btn-add-sm" onclick="addItem(${item.id})">+ যোগ করুন</button>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderCatalog() {
-      const q = (document.getElementById("prod-search")?.value || "").trim().toLowerCase();
-      const list = CATALOG.filter(p => {
-        const okCat = activeCat === "all" || p.cat === activeCat;
-        const okQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.catName.toLowerCase().includes(q);
-        return okCat && okQ;
-      });
-      const grid = document.getElementById("catalog-grid");
-      grid.innerHTML = list.length
-        ? list.map(cardTemplate).join("")
-        : `<div class="glass-card" style="grid-column:1/-1; padding:26px; text-align:center;">এই নামে কোনো পণ্য পাওয়া যায়নি।</div>`;
-    }
-
-    function renderPopular() {
-      const pop = CATALOG.filter(p => p.popular).slice(0, 8);
-      document.getElementById("home-popular-grid").innerHTML = pop.map(cardTemplate).join("");
-    }
-
-    function addItem(id) {
-      const found = CATALOG.find(p => p.id === id);
-      if (!found) return;
-      const existing = bag.find(b => b.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        bag.push({ id: found.id, name: found.name, price: found.price, unit: found.unit, qty: 1 });
-      }
-      syncBag();
-      showToast(`✓ ${found.name} ব্যাগে যুক্ত হয়েছে`);
-    }
-
-    function stepQty(index, delta) {
-      if (!bag[index]) return;
-      bag[index].qty += delta;
-      if (bag[index].qty <= 0) bag.splice(index, 1);
-      syncBag();
-    }
-
-    function syncBag() {
-      const totalItems = bag.reduce((acc, i) => acc + i.qty, 0);
-      const totalPrice = bag.reduce((acc, i) => acc + i.price * i.qty, 0);
-      document.getElementById("bag-count").textContent = bnNum(totalItems);
-      document.getElementById("bag-total").textContent = "৳" + bnNum(totalPrice);
-
-      const container = document.getElementById("bag-items");
-      if (!bag.length) {
-        container.innerHTML = `<div style="text-align:center; padding:36px 10px; color:var(--text-soft);">আপনার বাজার ব্যাগ খালি। পণ্য যোগ করুন।</div>`;
-        return;
-      }
-
-      container.innerHTML = bag.map((item, idx) => `
-        <div class="bag-row">
-          <div>
-            <strong style="display:block; font-size:0.93rem;">${item.name}</strong>
-            <small style="color:var(--ink-muted);">${item.unit} × ৳${bnNum(item.price)}</small>
-          </div>
-          <div class="qty-box">
-            <button class="qty-step" onclick="stepQty(${idx}, -1)">-</button>
-            <strong>${bnNum(item.qty)}</strong>
-            <button class="qty-step" onclick="stepQty(${idx}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleBag(open) {
-      document.getElementById("bag-drawer").classList.toggle("open", open);
-      document.getElementById("bag-overlay").classList.toggle("open", open);
-    }
-
-    function placeCodOrder() {
-      if (!bag.length) {
-        showToast("আগে ব্যাগে অন্তত একটি পণ্য যোগ করুন।");
-        return;
-      }
-      const name = document.getElementById("order-name").value.trim();
-      const addr = document.getElementById("order-addr").value.trim();
-      if (!name || !addr) {
-        showToast("অনুগ্রহ করে নাম ও ঠিকানা লিখুন।");
-        return;
-      }
-      bag = [];
-      syncBag();
-      document.getElementById("order-name").value = "";
-      document.getElementById("order-addr").value = "";
-      toggleBag(false);
-      showToast(`✓ ধন্যবাদ ${name}! আপনার ক্যাশ অন ডেলিভারি অর্ডার গৃহীত হয়েছে।`);
-    }
-
-    function sendBagToWhatsApp() {
-      if (!bag.length) {
-        showToast("ব্যাগে কোনো পণ্য নেই।");
-        return;
-      }
-      const name = document.getElementById("order-name").value.trim();
-      const addr = document.getElementById("order-addr").value.trim();
-      const lines = bag.map(i => `• ${i.name} (${i.unit}) x ${i.qty} = ৳${i.price * i.qty}`);
-      const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
-      const msg = [
-        "মা ভ্যারাইটিস স্টোর — বাজার অর্ডার:",
-        ...lines,
-        `মোট: ৳${total}`,
-        name ? `নাম: ${name}` : "",
-        addr ? `ঠিকানা: ${addr}` : ""
-      ].filter(Boolean).join("\n");
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    }
-
-    function toggleWaPopover(forceState) {
-      const pop = document.getElementById("wa-popover");
-      const next = typeof forceState === "boolean" ? forceState : !pop.classList.contains("open");
-      pop.classList.toggle("open", next);
-    }
-
-    function sendQuickWhatsApp() {
-      const text = document.getElementById("wa-quick-msg").value.trim() || "আসসালামু আলাইকুম, মা ভ্যারাইটিস স্টোর থেকে বাজার সম্পর্কে জানতে চাচ্ছি।";
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    }
-
-    function toggleFaq(btnEl) {
-      btnEl.parentElement.classList.toggle("open");
-    }
-
-    // Subtle 3D Tilt on Storefront Card
-    const tiltCard = document.getElementById("store-tilt-card");
-    if (tiltCard) {
-      tiltCard.addEventListener("mousemove", (e) => {
-        const r = tiltCard.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - 0.5;
-        const dy = (e.clientY - r.top) / r.height - 0.5;
-        tiltCard.style.transform = `rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg)`;
-      });
-      tiltCard.addEventListener("mouseleave", () => {
-        tiltCard.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
-    }
-
-    renderPopular();
-    renderCatalog();
-    syncBag();
-  </script>
+    const minus=button(entry.qty===1?'×':'−',name+(entry.qty===1?' সরান':' কমান'),()=>step(-1),'square');
+    controls.append(minus,num,button('+',name+' বাড়ান',()=>step(1),'square'));
+    line.append(el('strong',name),controls);
+    const unit=el('input');
+    unit.maxLength=45;
+    unit.value=entry.unit;
+    unit.placeholder='যেমন ৫০০ গ্রাম';
+    unit.setAttribute('aria-label',name+' প্রতি এককের পরিমাণ');
+    unit.oninput=()=>{entry.unit=unit.value;draft()};
+    item.append(line,el('small','প্রতিটির পরিমাণ বা প্যাকের মাপ লিখুন'),unit);
+    $('items').append(item);
+  });
+  draft();
+}
+function showBag(){draw();modal.showModal();modal.scrollTop=0}
+$('open').onclick=showBag;
+$('close').onclick=()=>modal.close();
+$('back').onclick=()=>{modal.close();location.hash='products';$('query').focus()};
+$('note').oninput=draft;
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('draft').value);
+    $('copyStatus').textContent='কপি হয়েছে। প্রয়োজন হলে চ্যাটে পেস্ট করুন।';
+  }catch{
+    $('draft').focus();$('draft').select();
+    $('copyStatus').textContent='বার্তাটি নির্বাচন করা হয়েছে। কপি অপশন বা Ctrl+C ব্যবহার করুন।';
+  }
+};
+updateCount();render();
+</script>
 </body>
 </html>
